@@ -25,3 +25,8 @@ indent_style = tab
 [{*.json,*.yml,*.yaml}]
 indent_style = space
 indent_size = 2
+
+# Matches script files.
+[{*.sh,*.bash}]
+indent_style = space
+indent_size = 2

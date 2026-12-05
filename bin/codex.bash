@@ -21,66 +21,66 @@
 set -euo pipefail
 
 function _main() {
-    if ! command -v docker >/dev/null 2>&1; then
-        echo "Docker is not installed. Please install Docker first." >&2
-        echo "Please see this URL for installation instructions:" >&2
-        echo "Please see https://docs.docker.com/engine/install/" >&2
-        exit 1
-    fi
+  if ! command -v docker >/dev/null 2>&1; then
+    echo "Docker is not installed. Please install Docker first." >&2
+    echo "Please see this URL for installation instructions:" >&2
+    echo "Please see https://docs.docker.com/engine/install/" >&2
+    exit 1
+  fi
 
-    local runsc_path
-    runsc_path=$(docker system info --format '{{.Runtimes.runsc.Path}}')
-    if [ -z "${runsc_path}" ]; then
-        echo "runsc runtime not found. Please ensure runsc is installed and configured." >&2
-        echo "Please see this URL for installation instructions:" >&2
-        echo "https://gvisor.dev/docs/user_guide/quick_start/docker/" >&2
-        exit 1
-    fi
+  local runsc_path
+  runsc_path=$(docker system info --format '{{.Runtimes.runsc.Path}}')
+  if [ -z "${runsc_path}" ]; then
+    echo "runsc runtime not found. Please ensure runsc is installed and configured." >&2
+    echo "Please see this URL for installation instructions:" >&2
+    echo "https://gvisor.dev/docs/user_guide/quick_start/docker/" >&2
+    exit 1
+  fi
 
-    if ! command -v cosign >/dev/null 2>&1; then
-        echo "cosign is not installed. Please install cosign first." >&2
-        echo "Please see this URL for installation instructions:" >&2
-        echo "https://docs.sigstore.dev/cosign/system_config/installation/" >&2
-        exit 1
-    fi
+  if ! command -v cosign >/dev/null 2>&1; then
+    echo "cosign is not installed. Please install cosign first." >&2
+    echo "Please see this URL for installation instructions:" >&2
+    echo "https://docs.sigstore.dev/cosign/system_config/installation/" >&2
+    exit 1
+  fi
 
-    if ! command -v jq >/dev/null 2>&1; then
-        echo "jq is not installed. Please install jq first." >&2
-        echo "Please see this URL for installation instructions:" >&2
-        echo "https://jqlang.org/download/" >&2
-        exit 1
-    fi
+  if ! command -v jq >/dev/null 2>&1; then
+    echo "jq is not installed. Please install jq first." >&2
+    echo "Please see this URL for installation instructions:" >&2
+    echo "https://jqlang.org/download/" >&2
+    exit 1
+  fi
 
-    CODEX_IMAGE=${CODEX_IMAGE:-"ghcr.io/ianlewis/codex"}
+  CODEX_IMAGE=${CODEX_IMAGE:-"ghcr.io/ianlewis/codex"}
 
-    XDG_DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
-    CODEX_DATA_HOME="${XDG_DATA_HOME}/codex-docker"
+  XDG_DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
+  CODEX_DATA_HOME="${XDG_DATA_HOME}/codex-docker"
 
-    mkdir -p "${CODEX_DATA_HOME}"
+  mkdir -p "${CODEX_DATA_HOME}"
 
-    local default_flags=("--config" "shell_environment_policy.include_only='[\"PATH\",\"HOME\"]'")
+  local default_flags=("--config" "shell_environment_policy.include_only='[\"PATH\",\"HOME\"]'")
 
-    local verified_sha
-    verified_sha=$(cosign verify-attestation \
-        --type slsaprovenance \
-        --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-        --certificate-identity-regexp '^https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_container_slsa3.yml@refs/tags/v[0-9]+.[0-9]+.[0-9]+$' \
-        --policy ~/.config/coding-assistant-docker-images/policy.cue \
-        "${CODEX_IMAGE}" | jq -r '.payload' | base64 -d | jq -r '.subject[0].digest.sha256')
+  local verified_sha
+  verified_sha=$(cosign verify-attestation \
+    --type slsaprovenance \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+    --certificate-identity-regexp '^https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_container_slsa3.yml@refs/tags/v[0-9]+.[0-9]+.[0-9]+$' \
+    --policy ~/.config/coding-assistant-docker-images/policy.cue \
+    "${CODEX_IMAGE}" | jq -r '.payload' | base64 -d | jq -r '.subject[0].digest.sha256')
 
-    # Ensure we have the latest image
-    docker pull "${CODEX_IMAGE}@sha256:${verified_sha}"
+  # Ensure we have the latest image
+  docker pull "${CODEX_IMAGE}@sha256:${verified_sha}"
 
-    docker run \
-        --rm \
-        --interactive \
-        --tty \
-        --runtime io.containerd.runsc.v1 \
-        --volume "$(pwd):/workspace" \
-        --volume "${CODEX_DATA_HOME}:/codex" \
-        "${CODEX_IMAGE}@sha256:${verified_sha}" codex "${default_flags[@]}" "$@"
+  docker run \
+    --rm \
+    --interactive \
+    --tty \
+    --runtime runsc \
+    --volume "$(pwd):/workspace" \
+    --volume "${CODEX_DATA_HOME}:/codex" \
+    "${CODEX_IMAGE}@sha256:${verified_sha}" codex "${default_flags[@]}" "$@"
 }
 
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
-    _main "$@"
+  _main "$@"
 fi
