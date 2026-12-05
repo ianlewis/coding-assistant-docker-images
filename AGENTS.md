@@ -14,4 +14,4 @@ opencode and Claude Code.
   and `~/.local/share/claude-code-docker/` for Claude Code.
 
 For instructions on development, coding style, testing, and project tooling,
-see [CONTRIBUTING.md](CONTRIBUTING.md).
+see [`CONTRIBUTING.md`](CONTRIBUTING.md).
