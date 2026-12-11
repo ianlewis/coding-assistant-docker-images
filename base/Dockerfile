@@ -13,7 +13,7 @@
 # limitations under the License.
 
 # NOTE: the trixie-slim images are based on Debian 13 (Trixie).
-FROM node:24.22.2-trixie-slim@sha256:0820eaa85e07d0490446dd01d14707e17e6108a36988cf374899cd057eb3812d
+FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4
 ARG TARGETOS
 ARG TARGETARCH
 ARG TARGETPLATFORM
@@ -33,7 +33,7 @@ ENV GIT_VERSION=1:2.47.3-0+deb13u1
 # renovate: datasource=repology depName=debian_13/jq
 ENV JQ_VERSION=1.7.1-6+deb13u4
 # renovate: datasource=repology depName=debian_13/glibc
-ENV LIBC6_DEV_VERSION=2.41-12+deb13u5
+ENV LIBC6_DEV_VERSION=2.41-12+deb13u6
 # renovate: datasource=repology depName=debian_13/make-dfsg
 ENV MAKE_VERSION=4.4.1-2
 # renovate: datasource=repology depName=debian_13/python3
@@ -54,7 +54,7 @@ ENV GH_BOOTSTRAP_DIGEST_linux_amd64=83d5c2ccad5498f58bf6368acb1ab32588cf43ab3a4b
 ENV GH_BOOTSTRAP_DIGEST_linux_arm64=06f86ec7103d41993b76cd78072f43595c34aaa56506d971d9860e67140bf909
 
 # renovate: datasource=github-releases depName=cli/cli versioning=loose
-ENV GH_VERSION=2.105.0
+ENV GH_VERSION=2.106.0
 
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 
