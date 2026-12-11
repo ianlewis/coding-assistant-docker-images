@@ -177,7 +177,8 @@ antigravity-docker: antigravity/Dockerfile antigravity/config.sh ## Build the an
 	fi
 
 claude-code/package-lock.json: claude-code/package.json
-	@npm install \
+	@echo "Installing claude-code dependencies..."
+	npm install \
 		--prefix claude-code/ \
 		--package-lock-only \
 		--no-audit \
@@ -203,7 +204,8 @@ claude-code-docker: claude-code/Dockerfile claude-code/package-lock.json claude-
 	fi
 
 codex/package-lock.json: codex/package.json
-	@npm install \
+	@echo "Installing codex dependencies..."
+	npm install \
 		--prefix codex/ \
 		--package-lock-only \
 		--no-audit \
@@ -229,7 +231,8 @@ codex-docker: codex/Dockerfile codex/package-lock.json codex/config.sh ## Build 
 	fi
 
 copilot/package-lock.json: copilot/package.json
-	@npm install \
+	@echo "Installing copilot dependencies..."
+	npm install \
 		--prefix copilot/ \
 		--package-lock-only \
 		--no-audit \
@@ -255,7 +258,8 @@ copilot-docker: copilot/Dockerfile copilot/package-lock.json copilot/config.sh #
 	fi
 
 opencode/package-lock.json: opencode/package.json
-	@npm install \
+	@echo "Installing opencode dependencies..."
+	npm install \
 		--prefix opencode/ \
 		--package-lock-only \
 		--no-audit \
