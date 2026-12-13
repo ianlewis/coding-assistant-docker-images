@@ -176,14 +176,44 @@ antigravity-docker: antigravity/Dockerfile antigravity/config.sh ## Build the an
 			antigravity/
 	fi
 
-claude-code/package-lock.json: claude-code/package.json
+claude-code/package-lock.json: $(REPO_ROOT)/package.json $(AQUA_ROOT_DIR)/.installed
 	@echo "Installing claude-code dependencies..."
-	npm install \
-		--prefix claude-code/ \
-		--package-lock-only \
-		--no-audit \
-		--no-fund \
-		claude-code/
+	loglevel="notice"
+	if [ -n "$(DEBUG_LOGGING)" ]; then
+		loglevel="verbose"
+	fi
+	# NOTE: npm install will happily ignore the fact that integrity hashes are
+	# missing in the package-lock.json. We need to check for missing integrity
+	# fields ourselves. If any are missing, then we need to regenerate the
+	# package-lock.json from scratch.
+	nointegrity=""
+	noresolved=""
+	if [ -f "$@" ]; then
+		nointegrity=$$(jq '.packages | del(."") | .[] | select(.inBundle | not) | select(has("integrity") | not)' < $@)
+		noresolved=$$(jq '.packages | del(."") | .[] | select(.inBundle | not) | select(has("resolved") | not)' < $@)
+	fi
+	if [ ! -f "$@" ] || [ -n "$${nointegrity}" ] || [ -n "$${noresolved}" ]; then
+		# NOTE: package-lock.json is removed to ensure that npm includes the
+		# integrity field. npm install will not restore this field if
+		# missing in an existing package-lock.json file.
+		rm -f $@
+		# NOTE: We clean the node_modules directory to ensure that npm install
+		#       will not desync between the package.json, package-lock.json
+		#       and the node_modules directory. \
+		$(MAKE) clean-claude-code-node-modules
+		npm --loglevel="$${loglevel}" install \
+			--no-audit \
+			--no-fund \
+			--prefix claude-code/ \
+			claude-code/
+	else
+		npm --loglevel="$${loglevel}" install \
+			--package-lock-only \
+			--no-audit \
+			--no-fund \
+			--prefix claude-code/ \
+			claude-code/
+	fi
 
 .PHONY: claude-code-docker
 claude-code-docker: claude-code/Dockerfile claude-code/package-lock.json claude-code/config.sh ## Build the claude-code Docker image.
@@ -203,14 +233,44 @@ claude-code-docker: claude-code/Dockerfile claude-code/package-lock.json claude-
 			claude-code/
 	fi
 
-codex/package-lock.json: codex/package.json
+codex/package-lock.json: $(REPO_ROOT)/package.json $(AQUA_ROOT_DIR)/.installed
 	@echo "Installing codex dependencies..."
-	npm install \
-		--prefix codex/ \
-		--package-lock-only \
-		--no-audit \
-		--no-fund \
-		codex/
+	loglevel="notice"
+	if [ -n "$(DEBUG_LOGGING)" ]; then
+		loglevel="verbose"
+	fi
+	# NOTE: npm install will happily ignore the fact that integrity hashes are
+	# missing in the package-lock.json. We need to check for missing integrity
+	# fields ourselves. If any are missing, then we need to regenerate the
+	# package-lock.json from scratch.
+	nointegrity=""
+	noresolved=""
+	if [ -f "$@" ]; then
+		nointegrity=$$(jq '.packages | del(."") | .[] | select(.inBundle | not) | select(has("integrity") | not)' < $@)
+		noresolved=$$(jq '.packages | del(."") | .[] | select(.inBundle | not) | select(has("resolved") | not)' < $@)
+	fi
+	if [ ! -f "$@" ] || [ -n "$${nointegrity}" ] || [ -n "$${noresolved}" ]; then
+		# NOTE: package-lock.json is removed to ensure that npm includes the
+		# integrity field. npm install will not restore this field if
+		# missing in an existing package-lock.json file.
+		rm -f $@
+		# NOTE: We clean the node_modules directory to ensure that npm install
+		#       will not desync between the package.json, package-lock.json
+		#       and the node_modules directory. \
+		$(MAKE) clean-codex-node-modules
+		npm --loglevel="$${loglevel}" install \
+			--no-audit \
+			--no-fund \
+			--prefix codex/ \
+			codex/
+	else
+		npm --loglevel="$${loglevel}" install \
+			--package-lock-only \
+			--no-audit \
+			--no-fund \
+			--prefix codex/ \
+			codex/
+	fi
 
 .PHONY: codex-docker
 codex-docker: codex/Dockerfile codex/package-lock.json codex/config.sh ## Build the codex Docker image.
@@ -230,14 +290,44 @@ codex-docker: codex/Dockerfile codex/package-lock.json codex/config.sh ## Build 
 			codex/
 	fi
 
-copilot/package-lock.json: copilot/package.json
+copilot/package-lock.json: $(REPO_ROOT)/package.json $(AQUA_ROOT_DIR)/.installed
 	@echo "Installing copilot dependencies..."
-	npm install \
-		--prefix copilot/ \
-		--package-lock-only \
-		--no-audit \
-		--no-fund \
-		copilot/
+	loglevel="notice"
+	if [ -n "$(DEBUG_LOGGING)" ]; then
+		loglevel="verbose"
+	fi
+	# NOTE: npm install will happily ignore the fact that integrity hashes are
+	# missing in the package-lock.json. We need to check for missing integrity
+	# fields ourselves. If any are missing, then we need to regenerate the
+	# package-lock.json from scratch.
+	nointegrity=""
+	noresolved=""
+	if [ -f "$@" ]; then
+		nointegrity=$$(jq '.packages | del(."") | .[] | select(.inBundle | not) | select(has("integrity") | not)' < $@)
+		noresolved=$$(jq '.packages | del(."") | .[] | select(.inBundle | not) | select(has("resolved") | not)' < $@)
+	fi
+	if [ ! -f "$@" ] || [ -n "$${nointegrity}" ] || [ -n "$${noresolved}" ]; then
+		# NOTE: package-lock.json is removed to ensure that npm includes the
+		# integrity field. npm install will not restore this field if
+		# missing in an existing package-lock.json file.
+		rm -f $@
+		# NOTE: We clean the node_modules directory to ensure that npm install
+		#       will not desync between the package.json, package-lock.json
+		#       and the node_modules directory. \
+		$(MAKE) clean-copilot-node-modules
+		npm --loglevel="$${loglevel}" install \
+			--no-audit \
+			--no-fund \
+			--prefix copilot/ \
+			copilot/
+	else
+		npm --loglevel="$${loglevel}" install \
+			--package-lock-only \
+			--no-audit \
+			--no-fund \
+			--prefix copilot/ \
+			copilot/
+	fi
 
 .PHONY: copilot-docker
 copilot-docker: copilot/Dockerfile copilot/package-lock.json copilot/config.sh ## Build the copilot Docker image.
@@ -257,14 +347,44 @@ copilot-docker: copilot/Dockerfile copilot/package-lock.json copilot/config.sh #
 			copilot/
 	fi
 
-opencode/package-lock.json: opencode/package.json
+opencode/package-lock.json: $(REPO_ROOT)/package.json $(AQUA_ROOT_DIR)/.installed
 	@echo "Installing opencode dependencies..."
-	npm install \
-		--prefix opencode/ \
-		--package-lock-only \
-		--no-audit \
-		--no-fund \
-		opencode/
+	loglevel="notice"
+	if [ -n "$(DEBUG_LOGGING)" ]; then
+		loglevel="verbose"
+	fi
+	# NOTE: npm install will happily ignore the fact that integrity hashes are
+	# missing in the package-lock.json. We need to check for missing integrity
+	# fields ourselves. If any are missing, then we need to regenerate the
+	# package-lock.json from scratch.
+	nointegrity=""
+	noresolved=""
+	if [ -f "$@" ]; then
+		nointegrity=$$(jq '.packages | del(."") | .[] | select(.inBundle | not) | select(has("integrity") | not)' < $@)
+		noresolved=$$(jq '.packages | del(."") | .[] | select(.inBundle | not) | select(has("resolved") | not)' < $@)
+	fi
+	if [ ! -f "$@" ] || [ -n "$${nointegrity}" ] || [ -n "$${noresolved}" ]; then
+		# NOTE: package-lock.json is removed to ensure that npm includes the
+		# integrity field. npm install will not restore this field if
+		# missing in an existing package-lock.json file.
+		rm -f $@
+		# NOTE: We clean the node_modules directory to ensure that npm install
+		#       will not desync between the package.json, package-lock.json
+		#       and the node_modules directory. \
+		$(MAKE) clean-opencode-node-modules
+		npm --loglevel="$${loglevel}" install \
+			--no-audit \
+			--no-fund \
+			--prefix opencode/ \
+			opencode/
+	else
+		npm --loglevel="$${loglevel}" install \
+			--package-lock-only \
+			--no-audit \
+			--no-fund \
+			--prefix opencode/ \
+			opencode/
+	fi
 
 .PHONY: opencode-docker
 opencode-docker: opencode/Dockerfile opencode/package-lock.json opencode/config.sh ## Build the opencode Docker image.
@@ -638,7 +758,7 @@ zizmor: $(REPO_ROOT)/.venv/.installed ## Runs the zizmor linter.
 #####################################################################
 
 .PHONY: update-lockfiles
-update-lockfiles: $(REPO_ROOT)/.aqua-checksums.json $(REPO_ROOT)/package-lock.json $(REPO_ROOT)/uv.lock ## Update lockfiles.
+update-lockfiles: $(REPO_ROOT)/.aqua-checksums.json $(REPO_ROOT)/package-lock.json $(REPO_ROOT)/uv.lock claude-code/package-lock.json codex/package-lock.json copilot/package-lock.json opencode/package-lock.json ## Update lockfiles.
 
 .PHONY: license-headers
 license-headers: ## Update license headers.
@@ -693,8 +813,30 @@ todos: $(AQUA_ROOT_DIR)/.installed ## Print outstanding TODOs.
 		--output "$${output}" \
 		--todo-types="TODO,Todo,todo,FIXME,Fixme,fixme,BUG,Bug,bug,XXX,COMBAK"
 
+.PHONY: clean-node-modules
+clean-node-modules:
+	@echo "Cleaning up node_modules..."
+	$(RM) -r node_modules
+
+.PHONY: clean-claude-code-node-modules
+clean-claude-code-node-modules:
+	$(RM) -r claude-code/node_modules
+
+.PHONY: clean-codex-node-modules
+clean-codex-node-modules:
+	$(RM) -r codex/node_modules
+
+.PHONY: clean-copilot-node-modules
+clean-copilot-node-modules:
+	$(RM) -r copilot/node_modules
+
+.PHONY: clean-opencode-node-modules
+clean-opencode-node-modules:
+	$(RM) -r opencode/node_modules
+
 .PHONY: clean
-clean: ## Delete temporary files.
+clean: clean-node-modules clean-claude-code-node-modules clean-codex-node-modules clean-copilot-node-modules clean-opencode-node-modules
+	## Delete temporary files.
 	@$(RM) -r .bin
 	@$(RM) -r $(AQUA_ROOT_DIR)
 	@$(RM) -r .venv
