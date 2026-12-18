@@ -54,7 +54,7 @@ ENV GH_BOOTSTRAP_DIGEST_linux_amd64=83d5c2ccad5498f58bf6368acb1ab32588cf43ab3a4b
 ENV GH_BOOTSTRAP_DIGEST_linux_arm64=06f86ec7103d41993b76cd78072f43595c34aaa56506d971d9860e67140bf909
 
 # renovate: datasource=github-releases depName=cli/cli versioning=loose
-ENV GH_VERSION=2.106.0
+ENV GH_VERSION=2.106.1
 
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 
@@ -116,7 +116,7 @@ ENV GOLANG_DIGEST_linux_arm64=3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c
 ENV GOBIN=/usr/local/go/bin
 
 # renovate: datasource=go depName=golang.org/x/tools/gopls versioning=loose
-ENV GOPLS_VERSION=0.24.0
+ENV GOPLS_VERSION=0.25.0-pre.1
 
 # hadolint ignore=SC3053 # We are using bash not sh
 RUN <<EOF
