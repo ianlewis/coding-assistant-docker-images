@@ -1,5 +1,5 @@
 {
   "dependencies": {
-    "@openai/codex": "0.177.4"
+    "@openai/codex": "0.178.0"
   }
 }
