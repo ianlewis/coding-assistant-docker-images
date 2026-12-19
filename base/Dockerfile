@@ -116,7 +116,7 @@ ENV GOLANG_DIGEST_linux_arm64=3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c
 ENV GOBIN=/usr/local/go/bin
 
 # renovate: datasource=go depName=golang.org/x/tools/gopls versioning=loose
-ENV GOPLS_VERSION=0.25.0-pre.1
+ENV GOPLS_VERSION=0.25.0
 
 # hadolint ignore=SC3053 # We are using bash not sh
 RUN <<EOF
