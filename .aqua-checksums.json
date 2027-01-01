@@ -31,28 +31,28 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/hadolint/hadolint/v2.15.1/hadolint-linux-arm64",
-      "checksum": "F6198EF8090F404DBB771ABFEE086EB8C48AC177F30DA7FD3510ACA35B344B5D",
+      "id": "github_release/github.com/hadolint/hadolint/v2.16.1/hadolint-linux-arm64",
+      "checksum": "1456DE767EFF1CDD566A4A2F73D600F98D9F7AF7E010212DE98B40A02E02802E",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/hadolint/hadolint/v2.15.1/hadolint-linux-x86_64",
-      "checksum": "C7187DB94EEEECA956519A6AF171ADC31453941A1E777961F6E680F697C8C507",
+      "id": "github_release/github.com/hadolint/hadolint/v2.16.1/hadolint-linux-x86_64",
+      "checksum": "A61D39D96E6567F80066A978F37374116392EBAE7024F1E09130EB1C96402244",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/hadolint/hadolint/v2.15.1/hadolint-macos-arm64",
-      "checksum": "5C09F3213F8E40406ABE048233D985EEBEF336D4A6A20021BE47FADB6CF480A2",
+      "id": "github_release/github.com/hadolint/hadolint/v2.16.1/hadolint-macos-arm64",
+      "checksum": "9C04539BD0EB6306B07BB42431013DDC2099F3D3E2363449DF11709008D61712",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/hadolint/hadolint/v2.15.1/hadolint-macos-x86_64",
-      "checksum": "FFE9BB18B23D5ED1EAE50237AECDBB523D016E96DA0BD4E7AA432040ACFC3FDE",
+      "id": "github_release/github.com/hadolint/hadolint/v2.16.1/hadolint-macos-x86_64",
+      "checksum": "A92FE0BFEFE1D4AA5082C54AD051F1E9C8B5B21F0A9CFA475867EE1CD5882672",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/hadolint/hadolint/v2.15.1/hadolint-windows-x86_64.exe",
-      "checksum": "01D927294962B5387F9EAD4F18679158452BE4F17C765AD0BDFFE5264B9C7B0A",
+      "id": "github_release/github.com/hadolint/hadolint/v2.16.1/hadolint-windows-x86_64.exe",
+      "checksum": "5A6143AFE4DEF7CAB2D0F7DEB1038171EE16095C2A020DF648FDB75D541301DA",
       "algorithm": "sha256"
     },
     {
@@ -111,28 +111,28 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.darwin.aarch64.tar.xz",
-      "checksum": "56AFFDD8DE5527894DCA6DC3D7E0A99A873B0F004D7AABC30AE407D3F48B0A79",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz",
+      "checksum": "4EA9CE683EB2A3350FB87940161B0C2C15E5D98DFF3F410860401C9C9664C11A",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.darwin.x86_64.tar.xz",
-      "checksum": "3C89DB4EDCAB7CF1C27BFF178882E0F6F27F7AFDF54E859FA041FCA10FEBE4C6",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.darwin.x86_64.tar.xz",
+      "checksum": "31B90F7479FF233E612E5A30B8120BD16194BC7453E9DFDBEC40328AD791850A",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.linux.aarch64.tar.xz",
-      "checksum": "12B331C1D2DB6B9EB13CFCA64306B1B157A86EB69DB83023E261EAA7E7C14588",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.xz",
+      "checksum": "CE1D8583A588C1065AFC6808EE2D80746D463228323281E625300B3C5DF35491",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz",
-      "checksum": "8C3BE12B05D5C177A04C29E3C78CE89AC86F1595681CAB149B65B97C4E227198",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz",
+      "checksum": "28827970D4166F58329182A0593F506EA54B40E34F18414FF43392BAFF9DC754",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.zip",
-      "checksum": "8A4E35AB0B331C85D73567B12F2A444DF187F483E5079CEFFA6BDA1FAA2E740E",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.zip",
+      "checksum": "42C9B96F4FE8A066C2895AF28EB6DDFC95CC90EC17D0B7DDB8CED40237418507",
       "algorithm": "sha256"
     },
     {
@@ -166,8 +166,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.579.0/registry.yaml",
-      "checksum": "5BC609335C3E930F66B52E4EF44824852868C88898137557B078570C3CE9DF94",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.607.0/registry.yaml",
+      "checksum": "B8F6F4C568DFA650AC85E0CB543E8428280FAB6373E724784A8DD181A907DF82",
       "algorithm": "sha256"
     }
   ]
