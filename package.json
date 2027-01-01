@@ -1,15 +1,15 @@
 {
   "devDependencies": {
-    "@commitlint/cli": "21.2.3",
-    "@commitlint/config-conventional": "21.2.3",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "dictionary-en": "4.0.0",
-    "markdownlint-cli2": "0.23.3",
-    "prettier": "3.9.9",
-    "renovate": "44.117.0",
+    "markdownlint-cli2": "0.25.0",
+    "prettier": "3.10.3",
+    "renovate": "44.264.1",
     "textlint": "15.8.0",
     "textlint-filter-rule-comments": "1.3.0",
     "textlint-rule-spelling": "0.3.0",
-    "encoding": "0.1.13",
+    "encoding": "0.1.14",
     "picomatch": "4.0.7"
   }
 }
