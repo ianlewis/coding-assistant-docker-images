@@ -31,28 +31,28 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/hadolint/hadolint/v2.16.1/hadolint-linux-arm64",
-      "checksum": "1456DE767EFF1CDD566A4A2F73D600F98D9F7AF7E010212DE98B40A02E02802E",
+      "id": "github_release/github.com/hadolint/hadolint/v2.17.0/hadolint-linux-arm64",
+      "checksum": "10253E832D05A2A0ABEAE267260D2B046517B7E6249340F55672B6EB300F6ECF",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/hadolint/hadolint/v2.16.1/hadolint-linux-x86_64",
-      "checksum": "A61D39D96E6567F80066A978F37374116392EBAE7024F1E09130EB1C96402244",
+      "id": "github_release/github.com/hadolint/hadolint/v2.17.0/hadolint-linux-x86_64",
+      "checksum": "F6B18723466C74B16396A3D9A7018A7822592978A7246DDB6F4E2DE1357706B3",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/hadolint/hadolint/v2.16.1/hadolint-macos-arm64",
-      "checksum": "9C04539BD0EB6306B07BB42431013DDC2099F3D3E2363449DF11709008D61712",
+      "id": "github_release/github.com/hadolint/hadolint/v2.17.0/hadolint-macos-arm64",
+      "checksum": "BB33421EB8104943F62039656AEB8396A2FBC129A3F83F658217C54CA10C04F2",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/hadolint/hadolint/v2.16.1/hadolint-macos-x86_64",
-      "checksum": "A92FE0BFEFE1D4AA5082C54AD051F1E9C8B5B21F0A9CFA475867EE1CD5882672",
+      "id": "github_release/github.com/hadolint/hadolint/v2.17.0/hadolint-macos-x86_64",
+      "checksum": "E72F0589BDC81A19CC83E4F5CA2F8C74BE812FC6C158AACC04A3B56CFE944DC4",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/hadolint/hadolint/v2.16.1/hadolint-windows-x86_64.exe",
-      "checksum": "5A6143AFE4DEF7CAB2D0F7DEB1038171EE16095C2A020DF648FDB75D541301DA",
+      "id": "github_release/github.com/hadolint/hadolint/v2.17.0/hadolint-windows-x86_64.exe",
+      "checksum": "C091485E4F0AFF4756FB55162F47DE3188E052F80DCC2FAF01B456AB3BD0795A",
       "algorithm": "sha256"
     },
     {
