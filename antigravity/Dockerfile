@@ -18,7 +18,7 @@ ARG TARGETPLATFORM
 ARG BUILDPLATFORM
 
 # renovate: datasource=github-releases depName=google-antigravity/antigravity-cli versioning=loose
-ARG ANTIGRAVITY_CLI_VERSION=1.6.0
+ARG ANTIGRAVITY_CLI_VERSION=1.6.1
 
 WORKDIR /app
 
